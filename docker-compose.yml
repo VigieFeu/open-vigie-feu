@@ -1,0 +1,15 @@
+version: "3"
+services:
+  front:
+    build: ./front/
+    networks:
+      - ingress
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.open-vigie-feu.rule=Host(`open.vigie-feu.fr`)"
+      - "traefik.http.routers.open-vigie-feu.entrypoints=websecure"
+      - "traefik.http.routers.open-vigie-feu.tls.certresolver=letsencrypt"
+networks:
+  ingress:
+    name: gateway_ingress
+    external: true

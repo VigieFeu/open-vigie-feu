@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1024">
+  <meta name="description" content="OpenVigieFeu : version libre, gratuite et Open Source de VigieFeu">
+  <title>OpenVigieFeu</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/map.js"></script>
+  <script type="module" src="js/tools.js"></script>
+  <script type="module" src="js/geocoder.js"></script>
+  <script type="module" src="js/routing.js"></script>
+  <script type="module" src="js/profile.js"></script>
+  <script type="module" src="js/measure.js"></script>
+  <script type="module" src="js/dfci.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2.5c.6 3 3.2 4.6 4.7 7.2 1.9 3.3.6 8.3-4.7 9.8-5.3-1.5-6.6-6.5-4.7-9.8.6 1.4 1.6 2.2 2.6 2.4-.6-3.4.5-6.8 2.1-9.6z"/>
+        </svg>
+      </span>
+      <span class="brand-name">Open<strong>VigieFeu</strong></span>
+    </a>
+
+    <nav class="header-links" aria-label="Liens">
+      <a href="https://github.com/VigieFeu/open-vigie-feu/issues" target="_blank" rel="noopener">Signaler un problème</a>
+      <a class="header-github" href="https://github.com/VigieFeu/open-vigie-feu/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        GitHub
+      </a>
+    </nav>
+  </header>
+
+  <nav class="site-nav" aria-label="Outils">
+    <ul>
+      <li><button type="button" class="tool-toggle" data-tool="geocodeur" aria-pressed="false">
+        <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg>
+        Géocodeur</button></li>
+      <!-- Séparateur : à droite, les outils qui se tracent sur la carte -->
+      <li class="tool-separator" aria-hidden="true"></li>
+      <li><button type="button" class="tool-toggle" data-tool="itineraire" data-map-click aria-pressed="false">
+        <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+        Calcul d'itinéraire</button></li>
+      <li><button type="button" class="tool-toggle" data-tool="profil" data-map-click aria-pressed="false">
+        <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="m3 16 5-7 4 5 3-4 6 6"/></svg>
+        Profil altimétrique</button></li>
+      <li><button type="button" class="tool-toggle" data-tool="mesure" data-map-click aria-pressed="false">
+        <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3.5 20.5 9 9 20.5 3.5 15z"/><path d="m7.5 11 2 2M10.5 8l2 2M13.5 5l2 2"/></svg>
+        Calcul de distance/superfiicie</button></li>
+      <li><button type="button" class="tool-toggle" data-tool="dfci" data-map-click aria-pressed="false">
+        <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 12h16M12 4v16"/><circle cx="16" cy="8" r="1.5"/></svg>
+        Coordonnées et carroyage DFCI</button></li>
+    </ul>
+  </nav>
+
+  <main class="site-main">
+    <div id="map" class="map" role="region" aria-label="Carte"></div>
+
+    <!-- Modale d'erreur technique, centrée sur la carte -->
+    <div id="error-modal" class="error-modal" hidden>
+      <div class="error-modal-box" role="alertdialog" aria-modal="true"
+           aria-labelledby="error-modal-title" aria-describedby="error-modal-message">
+        <div class="error-modal-icon" aria-hidden="true">!</div>
+        <h2 id="error-modal-title" class="error-modal-title">Erreur technique</h2>
+        <p id="error-modal-message" class="error-modal-message">
+          Le service de géocodage a rencontré une erreur inattendue.
+          Veuillez réessayer dans quelques instants.
+        </p>
+        <p id="error-modal-details" class="error-modal-details"></p>
+        <button type="button" id="error-modal-close" class="error-modal-button">Fermer</button>
+      </div>
+    </div>
+
+    <!-- Panneaux des outils, empilés en haut à gauche de la carte.
+         Chacun est affiché quand son outil est activé dans le menu. -->
+    <div class="tool-panels">
+
+    <!-- Outil Géocodeur -->
+    <div id="geocoder" class="tool-panel geocoder" role="search" hidden>
+      <label for="geocoder-input" class="visually-hidden">Rechercher une adresse ou un lieu</label>
+      <input id="geocoder-input" class="geocoder-input" type="search"
+             placeholder="Rechercher une adresse ou un lieu…"
+             autocomplete="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list"
+             aria-controls="geocoder-results" aria-expanded="false">
+      <ul id="geocoder-results" class="geocoder-results" role="listbox" aria-label="Résultats" hidden></ul>
+      <p id="geocoder-status" class="geocoder-status" role="status" hidden></p>
+    </div>
+
+    <!-- Outil Calcul d'itinéraire -->
+    <section id="routing" class="tool-panel routing" aria-labelledby="routing-title" hidden>
+      <h2 id="routing-title" class="tool-panel-title">Calcul d'itinéraire</h2>
+      <ol class="routing-steps">
+        <li class="routing-point">
+          <span class="routing-dot routing-dot--start" aria-hidden="true"></span>
+          <span>Départ : <span id="routing-start">cliquez sur la carte</span></span>
+        </li>
+        <li class="routing-point">
+          <span class="routing-dot routing-dot--end" aria-hidden="true"></span>
+          <span>Arrivée : <span id="routing-end">—</span></span>
+        </li>
+      </ol>
+      <p id="routing-status" class="routing-status" role="status"></p>
+      <button type="button" id="routing-reset" class="routing-reset" hidden>Nouvel itinéraire</button>
+    </section>
+
+    <!-- Outil Profil altimétrique -->
+    <section id="profile" class="tool-panel profile" aria-labelledby="profile-title" hidden>
+      <h2 id="profile-title" class="tool-panel-title">Profil altimétrique</h2>
+      <p id="profile-help" class="profile-help">
+        Cliquez sur la carte pour tracer une ligne, double-cliquez pour terminer.
+      </p>
+      <div class="profile-actions">
+        <button type="button" id="profile-finish" class="panel-button" hidden>Terminer le tracé</button>
+        <button type="button" id="profile-from-route" class="panel-button" hidden>Profil de l'itinéraire</button>
+        <button type="button" id="profile-reset" class="panel-button" hidden>Effacer</button>
+      </div>
+      <p id="profile-status" class="profile-status" role="status"></p>
+      <div id="profile-result" hidden>
+        <dl class="profile-stats">
+          <div><dt>Distance</dt><dd id="profile-length"></dd></div>
+          <div><dt>Min.</dt><dd id="profile-min"></dd></div>
+          <div><dt>Max.</dt><dd id="profile-max"></dd></div>
+          <div><dt>D+</dt><dd id="profile-gain"></dd></div>
+          <div><dt>D−</dt><dd id="profile-loss"></dd></div>
+        </dl>
+        <h3 class="profile-chart-title">Altitude le long du tracé (m)</h3>
+        <div id="profile-chart" class="profile-chart"></div>
+        <p class="profile-source">Altitudes : Mapterhorn · précision de quelques mètres</p>
+      </div>
+    </section>
+
+    <!-- Outil Coordonnées et carroyage DFCI -->
+    <section id="dfci" class="tool-panel dfci" aria-labelledby="dfci-title" hidden>
+      <h2 id="dfci-title" class="tool-panel-title">Coordonnées et carroyage DFCI</h2>
+      <p id="dfci-help" class="dfci-help">Cliquez sur la carte pour obtenir les coordonnées d'un point.</p>
+
+      <div id="dfci-result" hidden>
+        <div class="dfci-main">
+          <div>
+            <span class="dfci-label">Code DFCI</span>
+            <span id="dfci-code" class="dfci-code"></span>
+          </div>
+          <button type="button" class="copy-button" data-copy="dfci-code">Copier</button>
+        </div>
+        <p id="dfci-detail" class="dfci-detail"></p>
+        <p id="dfci-outside" class="dfci-outside" hidden>Ce point est hors du carroyage DFCI (France métropolitaine).</p>
+
+        <dl class="dfci-rows">
+          <div>
+            <dt>GPS (degrés décimaux)</dt>
+            <dd><span id="dfci-decimal"></span><button type="button" class="copy-button" data-copy="dfci-decimal">Copier</button></dd>
+          </div>
+          <div>
+            <dt>GPS (degrés, minutes, secondes)</dt>
+            <dd><span id="dfci-dms"></span><button type="button" class="copy-button" data-copy="dfci-dms">Copier</button></dd>
+          </div>
+          <div>
+            <dt>Lambert 93</dt>
+            <dd><span class="spinner" role="status" aria-label="Chargement…"></span></dd>
+          </div>
+          <div>
+            <dt>Altitude</dt>
+            <dd><span id="dfci-elevation"></span><button type="button" class="copy-button" data-copy="dfci-elevation">Copier</button></dd>
+          </div>
+        </dl>
+      </div>
+
+      <label class="dfci-grid-option">
+        <input type="checkbox" id="dfci-grid-toggle" checked>
+        Afficher le carroyage DFCI sur la carte
+      </label>
+    </section>
+
+    <!-- Outil Calcul de distance/superficie -->
+    <section id="measure" class="tool-panel measure" aria-labelledby="measure-title" hidden>
+      <h2 id="measure-title" class="tool-panel-title">Calcul de distance/superfiicie</h2>
+      <div class="segmented" role="group" aria-label="Type de mesure">
+        <button type="button" data-measure-mode="distance" aria-pressed="true">Distance</button>
+        <button type="button" data-measure-mode="area" aria-pressed="false">Superfiicie</button>
+      </div>
+      <p id="measure-help" class="measure-help">
+        Cliquez sur la carte pour placer des points, double-cliquez pour terminer.
+      </p>
+      <dl class="measure-results">
+        <div id="measure-length-row"><dt>Distance</dt><dd id="measure-length">—</dd></div>
+        <div id="measure-area-row" hidden><dt>Superfiicie</dt><dd id="measure-area">—</dd></div>
+        <div id="measure-perimeter-row" hidden><dt>Périmètre</dt><dd id="measure-perimeter">—</dd></div>
+      </dl>
+      <div class="measure-actions">
+        <button type="button" id="measure-finish" class="panel-button" hidden>Terminer le tracé</button>
+        <button type="button" id="measure-reset" class="panel-button" hidden>Effacer</button>
+      </div>
+    </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>OpenVigieFeu</strong> — version libre, gratuite et Open Source de VigieFeu</p>
+    <p class="footer-publisher">
+      OpenVigieFeu, un produit édité par <a href="https://vigie-feu.fr">VigieFeu</a>
+    </p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1051 @@
+/* ==========================================================
+   OpenVigieFeu — styles de base
+   Layout : entête / menu horizontal / carte (plein écran) / footer
+   ========================================================== */
+
+:root {
+  /* Couleurs */
+  --color-bg: #f5f3ef;
+  --color-surface: #ffffff;
+  --color-text: #1f2328;
+  --color-text-muted: #5c6370;
+  --color-border: #e2ded6;
+
+  --color-header-bg: #1c1f24;
+  --color-header-text: #f5f3ef;
+
+  --color-accent: #e8590c;        /* orange feu */
+  --color-accent-dark: #c2410c;
+  --color-accent-soft: #fff1e6;
+
+  --color-route: #2563eb;         /* tracé de l'itinéraire */
+  --color-route-start: #16a34a;   /* point de départ */
+  --color-route-end: #dc2626;     /* point d'arrivée */
+  --color-profile: #c2410c;       /* ligne et courbe du profil altimétrique */
+  --color-measure: #7c3aed;       /* tracé de l'outil de mesure */
+  --color-dfci: #b91c1c;          /* carroyage DFCI et point cliqué */
+
+  /* Typographie */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Espacements */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+
+  --radius: 6px;
+}
+
+/* ---------- Reset léger ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+
+  /* Layout principal : la carte prend toute la hauteur restante */
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  /* Site non responsive : largeur minimale fixe, défilement horizontal en dessous */
+  min-width: 1024px;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---------- Entête ---------- */
+.site-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  height: 56px;
+  padding: 0 var(--space-lg);
+  background: linear-gradient(180deg, #23272e, var(--color-header-bg));
+  color: var(--color-header-text);
+}
+
+/* Liseré aux couleurs du feu sous l'entête */
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, #fbbf24, var(--color-accent) 45%, #b91c1c);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  text-decoration: none;
+  font-size: 1.25rem;
+  letter-spacing: 0.01em;
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.brand-name {
+  font-weight: 300;
+  color: #d4d7dc;
+}
+
+.brand-name strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Liens en haut à droite */
+.header-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  font-size: 0.875rem;
+}
+
+.header-links a {
+  color: #b8bcc4;
+  text-decoration: none;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+}
+
+.header-links a:hover {
+  color: #ffffff;
+}
+
+.header-links a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Lien GitHub en bouton, avec le logo */
+.header-links .header-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.header-links .header-github:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.header-github svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* Logo : flamme blanche dans une pastille dégradée */
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(160deg, #fbbf24, var(--color-accent) 55%, #b91c1c);
+  box-shadow: 0 2px 8px rgba(232, 89, 12, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.brand-mark svg {
+  width: 20px;
+  height: 20px;
+  fill: #ffffff;
+}
+
+/* ---------- Barre d'outils ---------- */
+.site-nav {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.site-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 8px var(--space-md);
+  list-style: none;
+}
+
+/* Boutons d'outils en « pilules » : chaque outil s'active / se désactive au clic */
+.tool-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem 0.375rem 0.625rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.tool-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tool-toggle:hover {
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.tool-toggle[aria-pressed="true"] {
+  color: var(--color-accent-dark);
+  background: var(--color-accent-soft);
+  border-color: #fed7aa;
+}
+
+.tool-toggle[aria-pressed="true"] .tool-icon {
+  color: var(--color-accent);
+}
+
+.tool-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.tool-separator {
+  width: 1px;
+  height: 22px;
+  margin: 0 4px;
+  background: var(--color-border);
+}
+
+/* ---------- Carte ---------- */
+.site-main {
+  position: relative;          /* repère pour les panneaux d'outils */
+  display: flex;
+  min-height: 0;               /* permet à la carte de remplir l'espace */
+  padding: var(--space-md);
+}
+
+.map {
+  position: relative;
+  flex: 1;
+  min-height: 400px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #dfe7e2;
+  overflow: hidden;
+}
+
+/* Contrôles MapLibre aux couleurs du site */
+.maplibregl-ctrl-group button:hover {
+  background-color: var(--color-accent-soft);
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--color-text-muted);
+}
+
+/* Bouton « 3D » (relief en volume) */
+.maplibregl-ctrl-group button.terrain-toggle {
+  font: 700 0.75rem/1 var(--font-sans);
+  color: var(--color-text);
+}
+
+.maplibregl-ctrl-group button.terrain-toggle[aria-pressed="true"] {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+/* Sélecteur de fond de carte : vignettes d'aperçu (Plan / Photo) */
+.basemap-switcher {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background: var(--color-surface);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.basemap-option {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  cursor: pointer;
+  /* Contour dessiné à l'intérieur pour ne pas décaler la mise en page */
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+.basemap-option img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.basemap-option:hover img {
+  transform: scale(1.08);
+}
+
+/* Libellé en bas de la vignette, sur un dégradé pour rester lisible */
+.basemap-option span {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 14px 4px 4px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  color: #ffffff;
+  font: 600 0.6875rem/1 var(--font-sans);
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.basemap-option::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.basemap-option[aria-pressed="true"]::after {
+  box-shadow: inset 0 0 0 3px var(--color-accent);
+}
+
+.basemap-option[aria-pressed="true"] span {
+  background: linear-gradient(to top, var(--color-accent-dark), transparent);
+}
+
+.basemap-option:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Panneaux d'outils (communs) ---------- */
+.tool-panels {
+  position: absolute;
+  top: calc(var(--space-md) + 10px);
+  left: calc(var(--space-md) + 10px);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 380px;
+  /* S'arrête au-dessus du sélecteur de fond (bas gauche) et défile au besoin */
+  max-height: calc(100% - 2 * var(--space-md) - 120px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* marge intérieure pour ne pas rogner l'ombre des panneaux */
+  padding: 2px 8px 10px;
+  margin: -2px -8px 0;
+}
+
+.tool-panels > * {
+  flex: none;
+}
+
+.tool-panel {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.tool-panel[hidden] {
+  display: none;
+}
+
+.tool-panel-title {
+  margin: 0 0 var(--space-sm);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ---------- Outil Géocodeur ---------- */
+
+.geocoder-input {
+  display: block;
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font: inherit;
+  color: var(--color-text);
+}
+
+.geocoder-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.geocoder-results {
+  max-height: 320px;
+  margin: 0;
+  padding: var(--space-xs) 0;
+  overflow-y: auto;
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.geocoder-option {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-sm) 0.75rem;
+  cursor: pointer;
+}
+
+.geocoder-option.is-active {
+  background: var(--color-accent-soft);
+}
+
+.geocoder-label {
+  font-weight: 500;
+}
+
+.geocoder-detail {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.geocoder-status {
+  margin: 0;
+  padding: var(--space-sm) 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Outil Calcul d'itinéraire ---------- */
+.routing {
+  padding: 0.75rem;
+}
+
+.routing-steps {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.routing-point {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.routing-dot {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+.routing-dot--start { background: var(--color-route-start); }
+.routing-dot--end   { background: var(--color-route-end); }
+
+.routing-status {
+  margin: var(--space-sm) 0 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.routing-status:empty {
+  display: none;
+}
+
+.routing-status strong {
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.routing-reset,
+.panel-button {
+  margin-top: var(--space-sm);
+  padding: var(--space-xs) 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.routing-reset:hover,
+.panel-button:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+/* ---------- Outil Profil altimétrique ---------- */
+.profile {
+  position: relative;
+  padding: 0.75rem;
+}
+
+.profile-help {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.profile-help[hidden] {
+  display: none;
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.profile-actions .panel-button[hidden] {
+  display: none;
+}
+
+.profile-status {
+  margin: var(--space-sm) 0 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.profile-status:empty {
+  display: none;
+}
+
+/* Chiffres clés : distance, altitudes min / max, dénivelés */
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-xs);
+  margin: var(--space-sm) 0 0;
+  text-align: center;
+}
+
+.profile-stats dt {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.profile-stats dd {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.profile-chart-title {
+  margin: var(--space-md) 0 var(--space-xs);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.profile-chart {
+  position: relative;
+}
+
+.profile-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  touch-action: none;
+}
+
+.profile-svg:focus {
+  outline: none;
+}
+
+.profile-svg:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.profile-grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.profile-axis-label {
+  font-size: 10px;
+  fill: var(--color-text-muted);
+}
+
+.profile-area {
+  fill-opacity: 0.1;
+  stroke: none;
+}
+
+.profile-curve {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.profile-crosshair {
+  stroke: var(--color-text-muted);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.profile-dot {
+  stroke: var(--color-surface);
+  stroke-width: 2;
+}
+
+/* Infobulle : la valeur d'abord, la distance ensuite */
+.profile-tooltip {
+  position: absolute;
+  top: 0;
+  margin-left: 8px;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-header-bg);
+  color: var(--color-header-text);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.profile-tooltip.is-left {
+  margin-left: 0;
+  transform: translateX(calc(-100% - 8px));
+}
+
+.profile-tooltip[hidden] {
+  display: none;
+}
+
+.profile-tooltip strong {
+  display: block;
+  font-size: 0.875rem;
+}
+
+.profile-tooltip span {
+  color: #b8bcc4;
+}
+
+.profile-source {
+  margin: var(--space-xs) 0 0;
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+}
+
+/* Repère sur la carte, synchronisé avec le survol du graphique */
+.profile-map-marker {
+  width: 14px;
+  height: 14px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: var(--color-profile);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), 0 1px 4px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+/* ---------- Outil Calcul de distance/superfiicie ---------- */
+.measure {
+  padding: 0.75rem;
+}
+
+/* Choix du mode : deux boutons accolés */
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.segmented button {
+  padding: var(--space-xs) 0.75rem;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.segmented button:hover {
+  color: var(--color-text);
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.segmented button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.measure-help {
+  margin: var(--space-sm) 0 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.measure-help[hidden] {
+  display: none;
+}
+
+.measure-results {
+  display: flex;
+  gap: var(--space-lg);
+  margin: var(--space-sm) 0 0;
+}
+
+.measure-results [hidden] {
+  display: none;
+}
+
+.measure-results dt {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.measure-results dd {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.measure-actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.measure-actions .panel-button[hidden] {
+  display: none;
+}
+
+/* Étiquette de la mesure posée sur la carte (ne bloque pas les clics) */
+.measure-label {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(28, 31, 36, 0.85);
+  color: #ffffff;
+  font: 600 0.75rem/1.4 var(--font-sans);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---------- Outil Coordonnées et carroyage DFCI ---------- */
+.dfci {
+  padding: 0.75rem;
+}
+
+.dfci-help {
+  margin: 0 0 var(--space-sm);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.dfci-help[hidden],
+.dfci-outside[hidden],
+#dfci-result[hidden] {
+  display: none;
+}
+
+/* Code DFCI mis en avant */
+.dfci-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0.75rem;
+  border-radius: var(--radius);
+  background: #fef2f2;
+}
+
+.dfci-label {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dfci-code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+}
+
+.dfci-detail,
+.dfci-outside {
+  margin: var(--space-xs) 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.dfci-rows {
+  display: grid;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0 0;
+}
+
+.dfci-rows dt {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dfci-rows dd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Loader (cercle qui tourne indéfiniment) */
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spinner-rotate 0.8s linear infinite;
+}
+
+@keyframes spinner-rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* Petit bouton « Copier » */
+.copy-button {
+  flex: none;
+  padding: 2px var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.copy-button.is-done {
+  border-color: #16a34a;
+  color: #15803d;
+}
+
+.copy-button[hidden] {
+  display: none;
+}
+
+.dfci-grid-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.dfci-grid-option input {
+  accent-color: var(--color-accent);
+}
+
+/* Curseur en croix quand on attend un clic sur la carte */
+.map.is-picking .maplibregl-canvas-container.maplibregl-interactive {
+  cursor: crosshair;
+}
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Modale d'erreur technique ---------- */
+/* Voile limité à la carte (même retrait que la carte dans .site-main) */
+.error-modal {
+  position: absolute;
+  inset: var(--space-md);
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  background: rgba(28, 31, 36, 0.45);
+  animation: error-modal-fade 0.15s ease-out;
+}
+
+.error-modal[hidden] {
+  display: none;
+}
+
+.error-modal-box {
+  width: 360px;
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.error-modal-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto var(--space-sm);
+  border-radius: 50%;
+  background: #fde8e8;
+  color: #b91c1c;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.error-modal-title {
+  margin: 0 0 var(--space-sm);
+  font-size: 1.125rem;
+}
+
+.error-modal-message {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.error-modal-details {
+  margin: var(--space-sm) 0 0;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.error-modal-button {
+  margin-top: var(--space-lg);
+  padding: var(--space-sm) var(--space-lg);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-header-bg);
+  color: var(--color-header-text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.error-modal-button:hover {
+  background: #33383f;
+}
+
+.error-modal-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@keyframes error-modal-fade {
+  from { opacity: 0; }
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: 0.625rem var(--space-lg);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.footer-publisher a {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-publisher a:hover {
+  color: var(--color-accent-dark);
+  text-decoration: underline;
+}
