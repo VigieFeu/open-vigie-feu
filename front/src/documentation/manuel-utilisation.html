@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1024">
+  <meta name="description" content="Manuel d'utilisation d'OpenVigieFeu">
+  <title>Manuel d'utilisation — OpenVigieFeu</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="documentation.css">
+</head>
+<body class="doc-page">
+  <header class="site-header">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2.5c.6 3 3.2 4.6 4.7 7.2 1.9 3.3.6 8.3-4.7 9.8-5.3-1.5-6.6-6.5-4.7-9.8.6 1.4 1.6 2.2 2.6 2.4-.6-3.4.5-6.8 2.1-9.6z"/>
+        </svg>
+      </span>
+      <span class="brand-name">Open<strong>VigieFeu</strong></span>
+    </a>
+
+    <nav class="header-links" aria-label="Liens">
+      <a href="../index.html">Carte</a>
+      <a href="index.html">Documentation</a>
+      <a href="https://github.com/VigieFeu/open-vigie-feu/issues" target="_blank" rel="noopener">Signaler un problème</a>
+      <a class="header-github" href="https://github.com/VigieFeu/open-vigie-feu/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        GitHub
+      </a>
+    </nav>
+  </header>
+
+  <main class="doc-main doc-article-page">
+    <nav class="doc-breadcrumb" aria-label="Fil d'Ariane">
+      <a href="index.html">Documentation</a> <span aria-hidden="true">›</span>
+      <span>Manuel d'utilisation</span>
+    </nav>
+
+    <h1>Manuel d'utilisation</h1>
+    <p class="doc-lead">
+      Ce manuel présente la carte OpenVigieFeu et chacun de ses outils : recherche d'adresse,
+      itinéraire, profil altimétrique, mesures et carroyage DFCI.
+    </p>
+
+    <div class="doc-layout">
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p id="toc-title" class="doc-toc-title">Sommaire</p>
+        <ol>
+          <li><a href="#prise-en-main">Prise en main de la carte</a></li>
+          <li><a href="#fonds-de-carte">Fonds de carte</a></li>
+          <li><a href="#vue-3d">Vue 3D du relief</a></li>
+          <li><a href="#geocodeur">Géocodeur</a></li>
+          <li><a href="#itineraire">Calcul d'itinéraire</a></li>
+          <li><a href="#profil">Profil altimétrique</a></li>
+          <li><a href="#mesure">Calcul de distance/superfiicie</a></li>
+          <li><a href="#dfci">Coordonnées et carroyage DFCI</a></li>
+          <li><a href="#sources">Sources des données</a></li>
+          <li><a href="#probleme">Signaler un problème</a></li>
+        </ol>
+      </nav>
+
+      <article class="doc-article">
+
+        <section id="prise-en-main">
+          <h2>1. Prise en main de la carte</h2>
+
+          <figure class="doc-figure">
+            <img src="img/vue-ensemble.jpg" alt="Vue d'ensemble d'OpenVigieFeu : entête, barre d'outils, carte de France et footer" loading="lazy">
+            <figcaption>L'écran principal d'OpenVigieFeu.</figcaption>
+          </figure>
+
+          <h3>L'écran</h3>
+          <ul>
+            <li><strong>L'entête</strong>, en haut, donne accès à la carte, à cette documentation,
+              au signalement d'un problème et au code source sur GitHub.</li>
+            <li><strong>La barre d'outils</strong>, juste en dessous, regroupe les cinq outils.
+              Un clic sur un outil l'ouvre ; un second clic le referme. L'outil ouvert est surligné en orange.</li>
+            <li><strong>La carte</strong> occupe le reste de l'écran. Les panneaux des outils s'affichent
+              en haut à gauche, les boutons de la carte en haut à droite et le choix du fond de carte en bas à gauche.</li>
+          </ul>
+
+          <h3>Se déplacer sur la carte</h3>
+          <table>
+            <thead><tr><th>Action</th><th>Comment faire</th></tr></thead>
+            <tbody>
+              <tr><td>Déplacer la carte</td><td>Cliquer-glisser avec la souris</td></tr>
+              <tr><td>Zoomer / dézoomer</td><td>Molette de la souris, boutons <kbd>+</kbd> et <kbd>−</kbd>, ou double-clic pour zoomer</td></tr>
+              <tr><td>Faire pivoter ou incliner la vue</td><td>Clic droit maintenu et glisser, ou <kbd>Ctrl</kbd> + cliquer-glisser</td></tr>
+              <tr><td>Revenir au nord</td><td>Cliquer sur la boussole, sous les boutons de zoom</td></tr>
+              <tr><td>Passer en plein écran</td><td>Bouton plein écran, en haut à droite (<kbd>Échap</kbd> pour en sortir)</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Utiliser plusieurs outils</h3>
+          <p>
+            Le <strong>géocodeur</strong> peut rester ouvert en même temps qu'un autre outil. Les quatre
+            autres outils (itinéraire, profil, mesure et DFCI) utilisent les clics sur la carte : un seul
+            peut être ouvert à la fois. Ouvrir l'un d'eux referme automatiquement celui qui était ouvert.
+          </p>
+          <p>Quand un outil attend un clic sur la carte, le curseur prend la forme d'une croix.</p>
+        </section>
+
+        <section id="fonds-de-carte">
+          <h2>2. Fonds de carte</h2>
+          <p>Le sélecteur en bas à gauche de la carte propose deux fonds :</p>
+          <ul>
+            <li><strong>Plan</strong> : la carte OpenStreetMap (routes, villes, forêts, cours d'eau…),
+              avec un ombrage qui fait ressortir le relief. C'est le fond affiché par défaut.</li>
+            <li><strong>Photo</strong> : les photographies aériennes de l'IGN. Les noms des lieux et les
+              numéros de routes restent affichés par-dessus pour se repérer.</li>
+          </ul>
+          <p>Le fond choisi est entouré d'orange. Les tracés des outils restent visibles quel que soit le fond.</p>
+          <div class="doc-warning">
+            <p>La photo aérienne ne couvre que la France (métropole et outre-mer). Hors de France, la carte reste vide en mode Photo.</p>
+          </div>
+        </section>
+
+        <section id="vue-3d">
+          <h2>3. Vue 3D du relief</h2>
+
+          <figure class="doc-figure">
+            <img src="img/vue-3d.jpg" alt="Vue 3D des Alpes en Maurienne" loading="lazy">
+            <figcaption>La vue 3D, ici dans les Alpes.</figcaption>
+          </figure>
+
+          <p>
+            Le bouton <strong>3D</strong>, en haut à droite, met le relief en volume et incline la vue.
+            Le bouton devient orange. Le relief est accentué une fois et demie pour être plus lisible.
+          </p>
+          <ul>
+            <li>Pour changer l'angle de vue, faites un clic droit maintenu et glissez (ou <kbd>Ctrl</kbd> + cliquer-glisser).</li>
+            <li>Pour revenir à la carte à plat, cliquez de nouveau sur <strong>3D</strong> : la vue revient à la verticale, orientée vers le nord.</li>
+          </ul>
+          <p>La vue 3D fonctionne avec les deux fonds de carte et avec tous les outils.</p>
+        </section>
+
+        <section id="geocodeur">
+          <h2>4. Géocodeur</h2>
+          <p>Le géocodeur recherche une adresse ou un lieu, puis centre la carte dessus.</p>
+
+          <figure class="doc-figure">
+            <img src="img/geocodeur.jpg" alt="Recherche « mont ventoux » dans le géocodeur, avec la liste des résultats" loading="lazy">
+            <figcaption>Recherche d'un lieu : les résultats s'affichent au fil de la saisie.</figcaption>
+          </figure>
+
+          <ol>
+            <li>Cliquez sur <strong>Géocodeur</strong> dans la barre d'outils : un champ de recherche apparaît.</li>
+            <li>Tapez au moins 3 caractères. Une liste de 8 résultats au plus s'affiche au fil de la saisie.</li>
+            <li>Cliquez sur un résultat (ou choisissez-le avec les flèches <kbd>↑</kbd> <kbd>↓</kbd> et validez avec <kbd>Entrée</kbd>).</li>
+          </ol>
+          <p>
+            La carte se déplace vers le résultat et un repère orange s'y pose. Le niveau de zoom dépend
+            du résultat : très proche pour un numéro de rue, plus large pour une commune.
+          </p>
+          <p>On peut rechercher :</p>
+          <ul>
+            <li><strong>des adresses</strong> : numéro et rue, rue, lieu-dit ou commune ;</li>
+            <li><strong>des lieux</strong> : sommets, forêts, lieux-dits, communes…</li>
+          </ul>
+          <div class="doc-tip">
+            <p><kbd>Échap</kbd> ferme la liste des résultats. Si un message <em>Erreur technique</em> apparaît,
+              fermez-le et relancez la recherche.</p>
+          </div>
+          <p>Le géocodeur ne couvre que la France.</p>
+        </section>
+
+        <section id="itineraire">
+          <h2>5. Calcul d'itinéraire</h2>
+          <p>Cet outil calcule un itinéraire en voiture entre deux points de la carte.</p>
+
+          <figure class="doc-figure">
+            <img src="img/itineraire.jpg" alt="Itinéraire en voiture entre Avignon et Marseille" loading="lazy">
+            <figcaption>Un itinéraire entre Avignon et Marseille.</figcaption>
+          </figure>
+
+          <ol>
+            <li>Cliquez sur <strong>Calcul d'itinéraire</strong>.</li>
+            <li>Cliquez sur la carte pour placer le <strong>point de départ</strong> (repère vert).</li>
+            <li>Cliquez de nouveau pour placer le <strong>point d'arrivée</strong> (repère rouge).</li>
+          </ol>
+          <p>
+            L'itinéraire est tracé en bleu et la carte se cadre dessus. Le panneau affiche la distance
+            et la durée estimée du trajet, en minutes. Quand il est connu, le nom de la rue la plus proche
+            remplace les coordonnées du point.
+          </p>
+          <h3>Modifier ou recommencer</h3>
+          <ul>
+            <li><strong>Déplacer un repère</strong> à la souris recalcule l'itinéraire.</li>
+            <li><strong>Un nouveau clic</strong> sur la carte, ou le bouton <strong>Nouvel itinéraire</strong>,
+              efface l'itinéraire et place un nouveau départ.</li>
+          </ul>
+          <p>
+            Quand on referme l'outil, l'itinéraire reste affiché sur la carte : il peut servir au
+            <a href="#profil">profil altimétrique</a>. On le retrouve en rouvrant l'outil.
+          </p>
+          <div class="doc-warning">
+            <p>Les itinéraires sont calculés pour la voiture uniquement. Le service utilisé peut être lent ou momentanément indisponible.</p>
+          </div>
+        </section>
+
+        <section id="profil">
+          <h2>6. Profil altimétrique</h2>
+          <p>Cet outil affiche l'altitude le long d'une ligne tracée sur la carte ou d'un itinéraire.</p>
+
+          <figure class="doc-figure">
+            <img src="img/profil.jpg" alt="Profil altimétrique d'une ligne traversant le mont Ventoux" loading="lazy">
+            <figcaption>Le profil d'une ligne qui traverse le mont Ventoux.</figcaption>
+          </figure>
+
+          <h3>Tracer une ligne</h3>
+          <ol>
+            <li>Cliquez sur <strong>Profil altimétrique</strong>.</li>
+            <li>Cliquez sur la carte pour placer les points de la ligne. Un trait en pointillés suit la souris.</li>
+            <li>Terminez par un <strong>double-clic</strong>, ou avec le bouton <strong>Terminer le tracé</strong>.</li>
+          </ol>
+          <h3>Profil d'un itinéraire</h3>
+          <p>
+            Si un itinéraire a été calculé avec l'outil <a href="#itineraire">Calcul d'itinéraire</a>,
+            le bouton <strong>Profil de l'itinéraire</strong> affiche directement son profil.
+          </p>
+          <h3>Lire le résultat</h3>
+          <ul>
+            <li><strong>Les chiffres clés</strong> : distance, altitudes minimale et maximale,
+              dénivelé positif (D+) et négatif (D−).</li>
+            <li><strong>Le graphique</strong> montre l'altitude en fonction de la distance. Au survol,
+              une infobulle donne l'altitude et la distance, et un repère se déplace sur la carte au même endroit.</li>
+            <li>Au clavier, cliquez sur le graphique puis utilisez les flèches <kbd>←</kbd> <kbd>→</kbd>
+              (avec <kbd>Maj</kbd> pour avancer plus vite), <kbd>Début</kbd> et <kbd>Fin</kbd>.</li>
+          </ul>
+          <p>Un nouveau clic sur la carte, ou le bouton <strong>Effacer</strong>, commence un nouveau tracé.</p>
+          <div class="doc-tip">
+            <p>Les dénivelés D+ et D− sont légèrement surestimés : chaque petite irrégularité du terrain
+              entre deux points mesurés est comptée. Les altitudes sont précises à quelques mètres.</p>
+          </div>
+        </section>
+
+        <section id="mesure">
+          <h2>7. Calcul de distance/superfiicie</h2>
+          <p>Cet outil mesure une distance ou une surface tracée sur la carte.</p>
+
+          <figure class="doc-figure">
+            <img src="img/mesure.jpg" alt="Mesure d'une surface sur la photo aérienne des Calanques" loading="lazy">
+            <figcaption>Mesure d'une surface sur la photo aérienne.</figcaption>
+          </figure>
+
+          <ol>
+            <li>Cliquez sur <strong>Calcul de distance/superfiicie</strong>.</li>
+            <li>Choisissez le mode en haut du panneau :
+              <ul>
+                <li><strong>Distance</strong> : une ligne brisée (au moins 2 points) ;</li>
+                <li><strong>Superfiicie</strong> : un polygone (au moins 3 points), refermé automatiquement.</li>
+              </ul>
+            </li>
+            <li>Cliquez sur la carte pour placer les points. La mesure se met à jour en direct en suivant la souris.</li>
+            <li>Terminez par un <strong>double-clic</strong>, ou avec le bouton <strong>Terminer le tracé</strong>.</li>
+          </ol>
+          <p>
+            Le panneau affiche la distance, ou la surface et le périmètre. Le total est aussi écrit sur la
+            carte : au dernier point pour une distance, au centre du polygone pour une surface.
+          </p>
+          <table>
+            <thead><tr><th>Mesure</th><th>Unités utilisées</th></tr></thead>
+            <tbody>
+              <tr><td>Distance, périmètre</td><td>mètres (m), puis kilomètres (km) au-delà de 1 000 m</td></tr>
+              <tr><td>Surface</td><td>mètres carrés (m²), puis hectares (ha) au-delà de 1 ha, puis kilomètres carrés (km²) au-delà de 100 ha</td></tr>
+            </tbody>
+          </table>
+          <p>
+            Changer de mode efface la mesure en cours. Un nouveau clic sur la carte, ou le bouton
+            <strong>Effacer</strong>, commence une nouvelle mesure. Les mesures tiennent compte de la
+            courbure de la Terre ; l'écart avec une mesure de géomètre reste inférieur à 0,5 %.
+          </p>
+        </section>
+
+        <section id="dfci">
+          <h2>8. Coordonnées et carroyage DFCI</h2>
+          <p>
+            Cet outil donne la position précise d'un point, notamment dans le <strong>carroyage DFCI</strong>
+            (Défense des Forêts Contre les Incendies) : le quadrillage utilisé par les pompiers et les
+            forestiers pour localiser un feu.
+          </p>
+
+          <figure class="doc-figure">
+            <img src="img/dfci.jpg" alt="Outil DFCI : code du point cliqué, zone surlignée et carroyage affiché sur la carte" loading="lazy">
+            <figcaption>Le code DFCI d'un point, sa zone surlignée et le carroyage sur la carte.</figcaption>
+          </figure>
+
+          <h3>Obtenir les coordonnées d'un point</h3>
+          <ol>
+            <li>Cliquez sur <strong>Coordonnées et carroyage DFCI</strong>.</li>
+            <li>Cliquez sur la carte à l'endroit voulu.</li>
+          </ol>
+          <p>Le panneau affiche :</p>
+          <ul>
+            <li>le <strong>code DFCI</strong> du point, par exemple <code>KD42F7.5</code>, avec le carreau et la zone en clair ;</li>
+            <li>les <strong>coordonnées GPS</strong>, en degrés décimaux (<code>43.52500, 5.44500</code>)
+              et en degrés, minutes, secondes ;</li>
+            <li>l'<strong>altitude</strong> du point.</li>
+          </ul>
+          <p>
+            Le bouton <strong>Copier</strong> de chaque ligne copie la valeur, prête à être collée dans
+            un message ou une autre application. Sur la carte, le carreau de 2 km est encadré en rouge et
+            la zone du point est surlignée.
+          </p>
+
+          <h3>Lire un code DFCI</h3>
+          <p>Un code comme <code>KD42F7.5</code> se lit de gauche à droite, du plus grand au plus petit :</p>
+          <table>
+            <thead><tr><th>Partie</th><th>Exemple</th><th>Signification</th></tr></thead>
+            <tbody>
+              <tr><td>2 lettres</td><td><code>KD</code></td><td>Carré de 100 km de côté</td></tr>
+              <tr><td>2 chiffres pairs</td><td><code>42</code></td><td>Carré de 20 km dans ce carré de 100 km</td></tr>
+              <tr><td>1 lettre et 1 chiffre</td><td><code>F7</code></td><td>Carreau de 2 km dans ce carré de 20 km</td></tr>
+              <tr><td>1 chiffre après le point</td><td><code>.5</code></td><td>Zone dans le carreau de 2 km (de 1 à 5)</td></tr>
+            </tbody>
+          </table>
+          <p>Chaque carreau de 2 km est découpé en cinq zones :</p>
+          <div class="doc-zones">
+            <svg viewBox="0 0 180 180" role="img" aria-label="Schéma d'un carreau de 2 km : zones 1 à 4 dans les coins, zone 5 au centre">
+              <rect x="1" y="1" width="178" height="178" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+              <path d="M90 1v178M1 90h178" stroke="#b91c1c" stroke-width="1" stroke-dasharray="4 3"/>
+              <rect x="45.5" y="45.5" width="89" height="89" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+              <g font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">
+                <text x="25" y="25">1</text><text x="155" y="25">2</text>
+                <text x="155" y="155">3</text><text x="25" y="155">4</text>
+                <text x="90" y="90">5</text>
+              </g>
+            </svg>
+            <ul>
+              <li><strong>1</strong> : quart nord-ouest</li>
+              <li><strong>2</strong> : quart nord-est</li>
+              <li><strong>3</strong> : quart sud-est</li>
+              <li><strong>4</strong> : quart sud-ouest</li>
+              <li><strong>5</strong> : carré central de 1 km de côté</li>
+            </ul>
+          </div>
+
+          <h3>Afficher le carroyage sur la carte</h3>
+          <p>
+            La case <strong>Afficher le carroyage DFCI sur la carte</strong>, cochée par défaut, dessine le
+            quadrillage en rouge avec le nom de chaque maille. Le niveau de détail dépend du zoom :
+          </p>
+          <ul>
+            <li>vue large : carrés de 100 km (« KD ») ;</li>
+            <li>vue régionale : carrés de 20 km (« KD42 ») ;</li>
+            <li>vue locale : carreaux de 2 km (« KD42F7 ») ;</li>
+            <li>vue rapprochée : carrés centraux (zone 5) en pointillés.</li>
+          </ul>
+          <div class="doc-warning">
+            <p>Le carroyage DFCI ne couvre que la France métropolitaine. Pour un point situé à quelques
+              mètres d'une limite de carreau, vérifiez sur la carte de quel côté il se trouve.</p>
+          </div>
+        </section>
+
+        <section id="sources">
+          <h2>9. Sources des données</h2>
+          <p>OpenVigieFeu utilise uniquement des données ouvertes :</p>
+          <table>
+            <thead><tr><th>Donnée</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td>Fond Plan</td><td><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, diffusé par <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a></td></tr>
+              <tr><td>Photo aérienne</td><td><a href="https://geoservices.ign.fr/" target="_blank" rel="noopener">IGN</a></td></tr>
+              <tr><td>Relief, vue 3D, altitudes</td><td><a href="https://mapterhorn.com" target="_blank" rel="noopener">Mapterhorn</a></td></tr>
+              <tr><td>Recherche d'adresses et de lieux</td><td><a href="https://geoservices.ign.fr/" target="_blank" rel="noopener">IGN</a></td></tr>
+              <tr><td>Itinéraires</td><td><a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a>, à partir des données OpenStreetMap</td></tr>
+              <tr><td>Carroyage DFCI</td><td>Calculé par OpenVigieFeu selon la grille officielle</td></tr>
+            </tbody>
+          </table>
+          <p>Les mentions obligatoires de ces sources sont affichées en bas à droite de la carte.</p>
+        </section>
+
+        <section id="probleme">
+          <h2>10. Signaler un problème</h2>
+          <p>
+            Un outil ne fonctionne pas comme prévu ? Cliquez sur <strong>Signaler un problème</strong>
+            dans l'entête, ou rendez-vous directement sur la
+            <a href="https://github.com/VigieFeu/open-vigie-feu/issues" target="_blank" rel="noopener">page des signalements</a>.
+            Décrivez ce que vous avez fait, ce que vous attendiez et ce qui s'est passé, en précisant votre navigateur.
+          </p>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>OpenVigieFeu</strong> <span class="footer-version" title="Version actuelle du site">v1.1</span> — version libre, gratuite et Open Source de VigieFeu</p>
+    <p class="footer-publisher">
+      OpenVigieFeu, un produit édité par <a href="https://vigie-feu.fr">VigieFeu</a>
+    </p>
+  </footer>
+</body>
+</html>

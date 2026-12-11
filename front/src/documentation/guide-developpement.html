@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1024">
+  <meta name="description" content="Guide de développement d'OpenVigieFeu">
+  <title>Guide de développement — OpenVigieFeu</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="documentation.css">
+</head>
+<body class="doc-page">
+  <header class="site-header">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2.5c.6 3 3.2 4.6 4.7 7.2 1.9 3.3.6 8.3-4.7 9.8-5.3-1.5-6.6-6.5-4.7-9.8.6 1.4 1.6 2.2 2.6 2.4-.6-3.4.5-6.8 2.1-9.6z"/>
+        </svg>
+      </span>
+      <span class="brand-name">Open<strong>VigieFeu</strong></span>
+    </a>
+
+    <nav class="header-links" aria-label="Liens">
+      <a href="../index.html">Carte</a>
+      <a href="index.html">Documentation</a>
+      <a href="https://github.com/VigieFeu/open-vigie-feu/issues" target="_blank" rel="noopener">Signaler un problème</a>
+      <a class="header-github" href="https://github.com/VigieFeu/open-vigie-feu/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        GitHub
+      </a>
+    </nav>
+  </header>
+
+  <main class="doc-main doc-article-page">
+    <nav class="doc-breadcrumb" aria-label="Fil d'Ariane">
+      <a href="index.html">Documentation</a> <span aria-hidden="true">›</span>
+      <span>Guide de développement</span>
+    </nav>
+
+    <h1>Guide de développement</h1>
+    <p class="doc-lead">
+      Ce guide explique comment OpenVigieFeu est construit, comment le lancer en local et comment
+      y ajouter un outil. Les règles de contribution sont résumées dans le
+      <a href="https://github.com/VigieFeu/open-vigie-feu/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">guide de contribution</a>.
+    </p>
+
+    <div class="doc-layout">
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p id="toc-title" class="doc-toc-title">Sommaire</p>
+        <ol>
+          <li><a href="#installation">Installation et lancement</a></li>
+          <li><a href="#organisation">Organisation du code</a></li>
+          <li><a href="#carte">La carte</a></li>
+          <li><a href="#outils">Le menu d'outils</a></li>
+          <li><a href="#ajouter-outil">Ajouter un outil</a></li>
+          <li><a href="#modules-communs">Modules communs</a></li>
+          <li><a href="#styles">Styles</a></li>
+          <li><a href="#services">Services externes</a></li>
+          <li><a href="#verifier">Vérifier son travail</a></li>
+          <li><a href="#deploiement">Déploiement</a></li>
+          <li><a href="#contribuer">Contribuer</a></li>
+        </ol>
+      </nav>
+
+      <article class="doc-article">
+
+        <section id="installation">
+          <h2>1. Installation et lancement</h2>
+          <p>
+            OpenVigieFeu est un site <strong>statique</strong> : HTML, CSS et JavaScript natifs, sans
+            étape de build ni dépendance à installer. Il suffit de servir le dossier
+            <code>front/src/</code> avec un serveur HTTP.
+          </p>
+
+          <h3>Avec Docker (recommandé)</h3>
+          <p>Prérequis : Docker avec Docker Compose, et <code>make</code>.</p>
+          <pre><code>git clone https://github.com/VigieFeu/open-vigie-feu.git
+cd open-vigie-feu
+make watchDev</code></pre>
+          <p>Le site est disponible sur <code>http://localhost:9000</code>. L'image nginx copie
+            <code>front/src/</code> au moment du build : relancez <code>make watchDev</code> pour voir vos modifications.</p>
+          <table>
+            <thead><tr><th>Commande</th><th>Effet</th></tr></thead>
+            <tbody>
+              <tr><td><code>make watchDev</code></td><td>Construit et lance le site de développement au premier plan (port 9000)</td></tr>
+              <tr><td><code>make startDev</code></td><td>Idem, en arrière-plan</td></tr>
+              <tr><td><code>make cleanDev</code></td><td>Arrête le site et nettoie les images et volumes Docker inutilisés</td></tr>
+              <tr><td><code>make watch</code>, <code>make start</code>, <code>make clean</code></td><td>Mêmes commandes avec la configuration de production</td></tr>
+            </tbody>
+          </table>
+          <div class="doc-warning">
+            <p><code>make clean</code> et <code>make cleanDev</code> lancent <code>docker image prune</code> et
+              <code>docker volume prune</code>, qui suppriment <strong>toutes</strong> les images et volumes
+              inutilisés de la machine, pas seulement ceux du projet.</p>
+          </div>
+
+          <h3>Sans Docker</h3>
+          <p>Pour développer, un serveur local qui sert directement les fichiers est plus pratique : un simple rechargement de la page suffit.</p>
+          <pre><code>cd front/src
+python3 -m http.server 8000</code></pre>
+          <p>L'extension VS Code « Live Server » convient aussi, et recharge la page à chaque modification.</p>
+          <div class="doc-warning">
+            <p>Ouvrir <code>index.html</code> directement (adresse en <code>file://</code>) ne fonctionne pas :
+              le navigateur refuse de charger des modules JavaScript depuis <code>file://</code>.</p>
+          </div>
+        </section>
+
+        <section id="organisation">
+          <h2>2. Organisation du code</h2>
+          <pre><code>front/
+├── Dockerfile              # Image nginx servant front/src/
+└── src/
+    ├── index.html          # Page de la carte
+    ├── css/style.css       # Styles du site
+    ├── img/                # Vignettes du sélecteur de fond de carte
+    ├── documentation/      # Pages de documentation (et leur style)
+    └── js/
+        ├── map.js          # Carte, fonds, relief, vue 3D
+        ├── tools.js        # Menu d'outils
+        ├── geocoder.js     # Outil Géocodeur
+        ├── routing.js      # Outil Calcul d'itinéraire
+        ├── profile.js      # Outil Profil altimétrique
+        ├── measure.js      # Outil Calcul de distance/superfiicie
+        ├── dfci.js         # Outil Coordonnées et carroyage DFCI
+        ├── geo.js          # Distances, surfaces, unités
+        ├── dem.js          # Lecture des altitudes
+        └── projections.js  # Lambert 93, Lambert II étendu, DFCI</code></pre>
+
+          <h3>La page <code>index.html</code></h3>
+          <ul>
+            <li><code>header.site-header</code> : logo et liens en haut à droite ;</li>
+            <li><code>nav.site-nav</code> : la barre d'outils ;</li>
+            <li><code>main.site-main</code> : la carte (<code>#map</code>), la colonne des panneaux
+              d'outils (<code>.tool-panels</code>) et la modale d'erreur ;</li>
+            <li><code>footer.site-footer</code>.</li>
+          </ul>
+          <p>
+            Chaque script est chargé dans le <code>&lt;head&gt;</code> avec <code>type="module"</code> :
+            il s'exécute une fois la page analysée. MapLibre GL JS est importé depuis unpkg, avec une
+            version figée (<code>6.22.0</code>) ; la v6 n'est distribuée qu'en module ES.
+          </p>
+        </section>
+
+        <section id="carte">
+          <h2>3. La carte (<code>map.js</code>)</h2>
+          <p><code>map.js</code> crée la carte MapLibre et l'exporte, avec une promesse <code>mapReady</code> :</p>
+          <pre><code>import map, { mapReady } from "./map.js";
+
+await mapReady;          // le style est chargé
+map.addSource(...);      // on peut ajouter sources et couches</code></pre>
+          <div class="doc-tip">
+            <p>N'utilisez pas <code>map.isStyleLoaded()</code> pour savoir si l'on peut ajouter une couche :
+              cette méthode renvoie <code>false</code> tant que des tuiles sont en cours de chargement.</p>
+          </div>
+
+          <h3>Style et transformations</h3>
+          <p>
+            Le fond Plan est le style vectoriel <em>Liberty</em> d'OpenFreeMap. Avant son affichage,
+            la fonction <code>transformStyle</code> le modifie :
+          </p>
+          <ul>
+            <li><code>useFrenchLabels</code> : les libellés affichent le nom français (<code>name:fr</code>), ou à défaut le nom local ;</li>
+            <li><code>addRelief</code> : ajoute deux sources d'altitude Mapterhorn (<code>raster-dem</code>, encodage terrarium),
+              l'une pour l'ombrage (couche <code>relief</code>), l'autre pour la vue 3D ;</li>
+            <li><code>addOrtho</code> : ajoute la couche de photo aérienne IGN (<code>ortho</code>), masquée par défaut.</li>
+          </ul>
+          <p>
+            Les couches du style sont mémorisées dans <code>baseLayers</code>. <code>setBasemap("plan" | "photo")</code>
+            ne change que leur visibilité : en mode Photo, seules la photo et les couches de libellés
+            (<code>symbol</code>) restent visibles. Les couches ajoutées ensuite par les outils ne sont
+            jamais touchées. On ne recharge pas un autre style, ce qui effacerait les couches des outils.
+          </p>
+
+          <h3>Contrôles</h3>
+          <table>
+            <thead><tr><th>Contrôle</th><th>Rôle</th></tr></thead>
+            <tbody>
+              <tr><td><code>NavigationControl</code></td><td>Zoom et boussole (affiche aussi l'inclinaison)</td></tr>
+              <tr><td><code>TerrainToggleControl</code></td><td>Bouton 3D : <code>setTerrain</code> et inclinaison (constantes <code>TERRAIN_EXAGGERATION</code> et <code>TERRAIN_PITCH</code>)</td></tr>
+              <tr><td><code>FullscreenControl</code></td><td>Plein écran</td></tr>
+              <tr><td><code>BasemapControl</code></td><td>Sélecteur Plan / Photo, avec les vignettes de <code>img/</code></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="outils">
+          <h2>4. Le menu d'outils (<code>tools.js</code>)</h2>
+          <p>Chaque bouton de la barre d'outils porte des attributs qui décrivent l'outil :</p>
+          <pre><code>&lt;button type="button" class="tool-toggle"
+        data-tool="profil" data-map-click aria-pressed="false"&gt;…&lt;/button&gt;</code></pre>
+          <table>
+            <thead><tr><th>Attribut</th><th>Rôle</th></tr></thead>
+            <tbody>
+              <tr><td><code>data-tool</code></td><td>Identifiant de l'outil, transmis dans les événements</td></tr>
+              <tr><td><code>data-map-click</code></td><td>L'outil utilise les clics sur la carte : il est exclusif avec les autres outils qui ont cet attribut</td></tr>
+              <tr><td><code>aria-pressed</code></td><td>État de l'outil (actif ou non), utilisé aussi pour le style</td></tr>
+            </tbody>
+          </table>
+          <p>Les modules ne dépendent pas les uns des autres : ils communiquent par des événements émis sur <code>document</code>.</p>
+          <table>
+            <thead><tr><th>Événement</th><th>Émis par</th><th>Détail</th></tr></thead>
+            <tbody>
+              <tr><td><code>tool-toggle</code></td><td><code>tools.js</code></td><td><code>{ tool, active }</code> : un outil est activé ou désactivé</td></tr>
+              <tr><td><code>route-change</code></td><td><code>routing.js</code></td><td><code>{ geometry }</code> : nouvel itinéraire (LineString GeoJSON), ou <code>null</code> s'il est effacé</td></tr>
+            </tbody>
+          </table>
+          <p>
+            Quand on active un outil <code>data-map-click</code>, <code>tools.js</code> désactive d'abord
+            les autres, puis active le nouveau : chaque module reçoit donc un <code>tool-toggle</code> avec
+            <code>active: false</code> avant que le suivant ne démarre.
+          </p>
+        </section>
+
+        <section id="ajouter-outil">
+          <h2>5. Ajouter un outil</h2>
+
+          <h3>Étape 1 : le bouton et le panneau</h3>
+          <p>Dans <code>index.html</code>, ajoutez le bouton dans <code>nav.site-nav</code> (avec une icône SVG
+            de 24 × 24, trait de 2 px), puis le panneau dans <code>.tool-panels</code> :</p>
+          <pre><code>&lt;section id="mon-outil" class="tool-panel mon-outil"
+         aria-labelledby="mon-outil-title" hidden&gt;
+  &lt;h2 id="mon-outil-title" class="tool-panel-title"&gt;Mon outil&lt;/h2&gt;
+  &lt;p id="mon-outil-result"&gt;Cliquez sur la carte.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+          <p>Ajoutez enfin le script dans le <code>&lt;head&gt;</code> :
+            <code>&lt;script type="module" src="js/mon-outil.js"&gt;&lt;/script&gt;</code>.</p>
+
+          <h3>Étape 2 : le module</h3>
+          <p>Squelette d'un outil qui réagit aux clics sur la carte :</p>
+          <pre><code>import map, { mapReady } from "./map.js";
+
+const panel = document.getElementById("mon-outil");
+const result = document.getElementById("mon-outil-result");
+const mapContainer = map.getContainer();
+let active = false;
+
+// Activation / désactivation par le menu
+document.addEventListener("tool-toggle", (event) =&gt; {
+  if (event.detail.tool !== "mon-outil") return;
+  active = event.detail.active;
+  panel.hidden = !active;
+  mapContainer.classList.toggle("is-picking", active); // curseur en croix
+  if (!active) clear();
+});
+
+// Clics sur la carte
+map.on("click", (event) =&gt; {
+  if (!active) return;
+  // ignorer les clics sur un marqueur (ceux d'un autre outil, par exemple)
+  if (event.originalEvent?.target?.closest?.(".maplibregl-marker")) return;
+  const lngLat = [event.lngLat.lng, event.lngLat.lat];
+  result.textContent = `${lngLat[1].toFixed(5)}, ${lngLat[0].toFixed(5)}`;
+  draw(lngLat);
+});
+
+// Couche sur la carte
+async function draw(lngLat) {
+  await mapReady;
+  const data = lngLat
+    ? { type: "Feature", properties: {}, geometry: { type: "Point", coordinates: lngLat } }
+    : { type: "FeatureCollection", features: [] };
+  const source = map.getSource("mon-outil");
+  if (source) return source.setData(data);
+
+  map.addSource("mon-outil", { type: "geojson", data });
+  // sous les libellés du fond, pour qu'ils restent lisibles
+  const beforeId = map.getStyle().layers.find((l) =&gt; l.type === "symbol")?.id;
+  map.addLayer({
+    id: "mon-outil-point", type: "circle", source: "mon-outil",
+    paint: { "circle-radius": 6, "circle-color": "#e8590c" },
+  }, beforeId);
+}
+
+function clear() {
+  draw(null);
+}</code></pre>
+
+          <h3>Bonnes pratiques</h3>
+          <ul>
+            <li><strong>Préfixez</strong> les identifiants de sources et de couches par le nom de l'outil.</li>
+            <li><strong>Tracé terminé par un double-clic</strong> : désactivez le zoom au double-clic pendant le tracé
+              (<code>map.doubleClickZoom.disable()</code>), puis réactivez-le.</li>
+            <li><strong>Appels réseau</strong> : annulez la requête précédente avec un <code>AbortController</code>
+              et ignorez une réponse arrivée après une plus récente.</li>
+            <li><strong>Textes venant d'une API</strong> : insérez-les avec <code>textContent</code>, jamais avec <code>innerHTML</code>.</li>
+            <li><strong>Couleurs</strong> : déclarez la couleur de l'outil dans les variables CSS et lisez-la avec
+              <code>getComputedStyle(document.documentElement).getPropertyValue("--color-…")</code>.</li>
+          </ul>
+        </section>
+
+        <section id="modules-communs">
+          <h2>6. Modules communs</h2>
+          <p>Coordonnées toujours au format <code>[lng, lat]</code> en degrés (comme GeoJSON) ; distances en mètres.</p>
+
+          <h3><code>geo.js</code> : calculs géographiques</h3>
+          <table>
+            <thead><tr><th>Fonction</th><th>Rôle</th></tr></thead>
+            <tbody>
+              <tr><td><code>distance(a, b)</code></td><td>Distance entre deux points (haversine)</td></tr>
+              <tr><td><code>lineLength(points)</code></td><td>Longueur d'une ligne brisée</td></tr>
+              <tr><td><code>perimeter(points)</code></td><td>Périmètre d'un polygone (refermé automatiquement)</td></tr>
+              <tr><td><code>polygonArea(points)</code></td><td>Surface en m², par la méthode de l'excès sphérique (comme turf.js)</td></tr>
+              <tr><td><code>formatLength(m)</code>, <code>formatArea(m²)</code></td><td>Mise en forme en français avec l'unité adaptée</td></tr>
+            </tbody>
+          </table>
+
+          <h3><code>dem.js</code> : altitudes</h3>
+          <p>Lit les altitudes dans les tuiles Mapterhorn (WebP, encodage terrarium :
+            <code>R × 256 + G + B / 256 − 32768</code>), décodées dans un <code>OffscreenCanvas</code> et mises en cache.</p>
+          <table>
+            <thead><tr><th>Fonction</th><th>Rôle</th></tr></thead>
+            <tbody>
+              <tr><td><code>elevationAt(lngLat)</code></td><td>Altitude d'un point, ou <code>null</code> ; essaie des zooms moins détaillés si la tuile fine manque</td></tr>
+              <tr><td><code>readElevations(samples)</code></td><td>Remplit <code>sample.elevation</code> pour une liste de <code>{ lngLat }</code> ; choisit le zoom le plus fin sans dépasser 24 tuiles</td></tr>
+            </tbody>
+          </table>
+
+          <h3><code>projections.js</code> : projections et carroyage DFCI</h3>
+          <table>
+            <thead><tr><th>Fonction</th><th>Rôle</th></tr></thead>
+            <tbody>
+              <tr><td><code>toLambert93(lngLat)</code></td><td>WGS84 → Lambert 93 (EPSG:2154)</td></tr>
+              <tr><td><code>toLambert2e(lngLat)</code>, <code>fromLambert2e(xy)</code></td><td>WGS84 ↔ Lambert II étendu (EPSG:27572), avec la transformation NTF à 3 paramètres de l'IGN</td></tr>
+              <tr><td><code>dfciFromLngLat(lngLat)</code></td><td>Code DFCI : <code>{ square, zone, code, cell }</code>, ou <code>null</code> hors grille</td></tr>
+              <tr><td><code>dfciCellName(xy, size)</code></td><td>Nom d'une maille de 100 km, 20 km ou 2 km</td></tr>
+            </tbody>
+          </table>
+          <p>Le carroyage DFCI est construit en Lambert II étendu, avec pour origine X = 0 m et Y = 1 500 000 m :</p>
+          <ul>
+            <li>carré de 100 km : 2 lettres (colonne puis ligne), de A à N sans I ni J ;</li>
+            <li>carré de 20 km : 2 chiffres pairs de 0 à 8 (colonne puis ligne) ;</li>
+            <li>carreau de 2 km : une lettre de A à L sans I ni J (colonne) et un chiffre de 0 à 9 (ligne) ;</li>
+            <li>zone : 1 nord-ouest, 2 nord-est, 3 sud-est, 4 sud-ouest, 5 carré central de 1 km.</li>
+          </ul>
+          <div class="doc-tip">
+            <p>L'algorithme a été vérifié sur les 339 264 carreaux du
+              <a href="https://www.data.gouv.fr/datasets/carroyage-dfci-2-km" target="_blank" rel="noopener">carroyage officiel</a>
+              et sur les zones publiées par la
+              <a href="https://www.data.gouv.fr/datasets/subdivision-du-quadrillage-dfci-2-x-2-km-en-corse-du-sud" target="_blank" rel="noopener">DDTM de Corse-du-Sud</a> ;
+              les projections ont été comparées à <code>pyproj</code> (écart inférieur au centimètre).
+              Refaites ces comparaisons si vous modifiez ce module.</p>
+          </div>
+        </section>
+
+        <section id="styles">
+          <h2>7. Styles</h2>
+          <p>
+            Tout le site utilise <code>css/style.css</code>, organisé en sections commentées (entête,
+            barre d'outils, carte, un bloc par outil, footer). Les pages de documentation y ajoutent
+            <code>documentation/documentation.css</code>.
+          </p>
+          <p>Les couleurs et espacements sont des variables déclarées dans <code>:root</code> :</p>
+          <table>
+            <thead><tr><th>Variable</th><th>Usage</th></tr></thead>
+            <tbody>
+              <tr><td><code>--color-accent</code>, <code>--color-accent-dark</code>, <code>--color-accent-soft</code></td><td>Orange « feu » : éléments actifs, liens, survols</td></tr>
+              <tr><td><code>--color-route</code>, <code>--color-route-start</code>, <code>--color-route-end</code></td><td>Itinéraire, départ, arrivée</td></tr>
+              <tr><td><code>--color-profile</code></td><td>Ligne et courbe du profil altimétrique</td></tr>
+              <tr><td><code>--color-measure</code></td><td>Tracés de l'outil de mesure</td></tr>
+              <tr><td><code>--color-dfci</code></td><td>Carroyage DFCI et zone du point cliqué</td></tr>
+              <tr><td><code>--space-xs</code> à <code>--space-lg</code>, <code>--radius</code></td><td>Espacements et arrondis</td></tr>
+            </tbody>
+          </table>
+          <p>
+            Le site n'est pas prévu pour le mobile : la page de la carte impose une largeur minimale de
+            1024 px (balise <code>viewport</code> et <code>min-width</code> sur <code>body</code>).
+            Tout doit tenir à cette largeur sans défilement horizontal.
+          </p>
+        </section>
+
+        <section id="services">
+          <h2>8. Services externes</h2>
+          <p>Le site appelle ces services directement depuis le navigateur :</p>
+          <table>
+            <thead><tr><th>Service</th><th>Utilisé par</th><th>Limites</th></tr></thead>
+            <tbody>
+              <tr><td>OpenFreeMap (style <code>liberty</code>)</td><td><code>map.js</code></td><td>Gratuit, sans clé</td></tr>
+              <tr><td>Géoplateforme IGN, WMTS <code>ORTHOIMAGERY.ORTHOPHOTOS</code></td><td><code>map.js</code></td><td>France uniquement, zoom 19 maximum</td></tr>
+              <tr><td>Mapterhorn (<code>tiles.mapterhorn.com</code>)</td><td><code>map.js</code>, <code>dem.js</code></td><td>Détail jusqu'au zoom 17 en France, moins ailleurs</td></tr>
+              <tr><td>Géoplateforme IGN, géocodage (<code>data.geopf.fr/geocodage/search</code>)</td><td><code>geocoder.js</code></td><td>France uniquement</td></tr>
+              <tr><td>OSRM, serveur de démonstration</td><td><code>routing.js</code></td><td>Voiture uniquement, usage limité, sans garantie</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Héberger son propre serveur OSRM</h3>
+          <p>
+            Le serveur de démonstration d'OSRM ne doit pas être utilisé en production. Pour héberger une
+            instance, par exemple pour la région Provence-Alpes-Côte d'Azur (commandes à adapter) :
+          </p>
+          <pre><code>wget https://download.geofabrik.de/europe/france/provence-alpes-cote-d-azur-latest.osm.pbf
+docker run -t -v "$PWD:/data" ghcr.io/project-osrm/osrm-backend \
+  osrm-extract -p /opt/car.lua /data/provence-alpes-cote-d-azur-latest.osm.pbf
+docker run -t -v "$PWD:/data" ghcr.io/project-osrm/osrm-backend \
+  osrm-partition /data/provence-alpes-cote-d-azur-latest.osrm
+docker run -t -v "$PWD:/data" ghcr.io/project-osrm/osrm-backend \
+  osrm-customize /data/provence-alpes-cote-d-azur-latest.osrm
+docker run -t -p 5000:5000 -v "$PWD:/data" ghcr.io/project-osrm/osrm-backend \
+  osrm-routed --algorithm mld /data/provence-alpes-cote-d-azur-latest.osrm</code></pre>
+          <p>Remplacez ensuite la constante <code>OSRM_URL</code> en tête de <code>routing.js</code> par l'adresse de votre instance.</p>
+
+          <h3>Ajouter un service</h3>
+          <p>Un nouveau service doit, de préférence, être gratuit et sans clé, autoriser les appels depuis le
+            navigateur (CORS) et publier ses données sous licence ouverte. Pensez à afficher sa mention
+            d'attribution (propriété <code>attribution</code> de la source MapLibre).</p>
+        </section>
+
+        <section id="verifier">
+          <h2>9. Vérifier son travail</h2>
+          <p>Le projet n'a pas encore de tests automatisés. Avant de proposer une modification :</p>
+          <ul>
+            <li>ouvrez la console du navigateur (<kbd>F12</kbd>) : aucune erreur ne doit apparaître ;</li>
+            <li>testez dans au moins deux navigateurs, par exemple Firefox et Chrome ;</li>
+            <li>vérifiez la mise en page à 1024 px de large ;</li>
+            <li>activez les autres outils à la suite du vôtre : ils doivent toujours fonctionner,
+              et rien ne doit rester affiché à tort ;</li>
+            <li>vérifiez que les éléments interactifs sont utilisables au clavier.</li>
+          </ul>
+        </section>
+
+        <section id="deploiement">
+          <h2>10. Déploiement</h2>
+          <p>
+            En production (<code>make start</code>), <code>docker-compose.yml</code> construit l'image nginx et
+            l'expose par un reverse proxy <a href="https://traefik.io/" target="_blank" rel="noopener">Traefik</a>
+            déjà en place sur le serveur :
+          </p>
+          <ul>
+            <li>réseau Docker externe <code>gateway_ingress</code> ;</li>
+            <li>nom de domaine <code>open.vigie-feu.fr</code> ;</li>
+            <li>HTTPS sur le point d'entrée <code>websecure</code>, avec un certificat Let's Encrypt (<code>certresolver=letsencrypt</code>).</li>
+          </ul>
+          <p>Adaptez les labels Traefik de <code>docker-compose.yml</code> pour un autre domaine ou une autre configuration.</p>
+        </section>
+
+        <section id="contribuer">
+          <h2>11. Contribuer</h2>
+          <p>
+            Les signalements et propositions se font dans les
+            <a href="https://github.com/VigieFeu/open-vigie-feu/issues" target="_blank" rel="noopener">issues GitHub</a>.
+            Le <a href="https://github.com/VigieFeu/open-vigie-feu/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">guide de contribution</a>
+            détaille le déroulement d'une pull request et les conventions du projet : textes et commentaires
+            en français, noms de code en anglais, pas de nouvelle dépendance sans discussion.
+          </p>
+          <p>OpenVigieFeu est distribué sous licence GNU GPL v3 ; les contributions sont publiées sous cette même licence.</p>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>OpenVigieFeu</strong> <span class="footer-version" title="Version actuelle du site">v1.1</span> — version libre, gratuite et Open Source de VigieFeu</p>
+    <p class="footer-publisher">
+      OpenVigieFeu, un produit édité par <a href="https://vigie-feu.fr">VigieFeu</a>
+    </p>
+  </footer>
+</body>
+</html>
