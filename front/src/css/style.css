@@ -329,6 +329,18 @@ a {
   color: #ffffff;
 }
 
+/* Bouton « Imprimer » (icône imprimante) */
+.print-button svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: auto;
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
 /* Sélecteur de fond de carte : vignettes d'aperçu (Plan / Photo) */
 .basemap-switcher {
   display: flex;
@@ -1222,4 +1234,29 @@ a {
 .footer-publisher a:hover {
   color: var(--color-accent-dark);
   text-decoration: underline;
+}
+
+/* ---------- Impression : uniquement la carte et ses sources ---------- */
+@media print {
+  .site-header,
+  .site-nav,
+  .site-footer,
+  .tool-panels,
+  .maplibregl-ctrl-top-right,
+  .maplibregl-ctrl-bottom-left {
+    display: none;
+  }
+
+  body {
+    background: none;
+  }
+
+  .site-main {
+    padding: 0;
+  }
+
+  .map {
+    flex: none; /* garde la taille fixée par le bouton « Imprimer » */
+    border: 0;
+  }
 }

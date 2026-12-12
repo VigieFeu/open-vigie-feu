@@ -120,6 +120,7 @@ const map = new maplibregl.Map({
   minZoom: 5,
   maxZoom: 19,
   maxPitch: 70, // la vue d'ouverture est inclinée à 67,5°
+  canvasContextAttributes: { preserveDrawingBuffer: true }, // nécessaire pour imprimer la carte
 });
 map.setStyle(STYLE_URL, { transformStyle });
 
@@ -177,6 +178,41 @@ class TerrainToggleControl {
     this.button.setAttribute("aria-pressed", String(this.enabled));
     this.button.setAttribute("aria-label", label);
     this.button.title = label;
+  }
+}
+
+// ---------- Bouton « Imprimer » ----------
+class PrintControl {
+  onAdd(map) {
+    this.container = document.createElement("div");
+    this.container.className = "maplibregl-ctrl maplibregl-ctrl-group";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "print-button";
+    button.title = "Imprimer la carte";
+    button.setAttribute("aria-label", button.title);
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M6 14h12v7H6z"/></svg>';
+    button.addEventListener("click", () => {
+      // Pendant l'impression, la carte garde sa taille à l'écran : sinon elle
+      // serait redimensionnée sans avoir le temps d'être redessinée.
+      const container = map.getContainer();
+      const { width, height } = container.getBoundingClientRect();
+      container.style.width = `${width}px`;
+      container.style.height = `${height}px`;
+
+      window.print(); // bloque jusqu'à la fermeture de la fenêtre d'impression
+
+      container.style.width = "";
+      container.style.height = "";
+    });
+
+    this.container.append(button);
+    return this.container;
+  }
+
+  onRemove() {
+    this.container.remove();
   }
 }
 
@@ -258,6 +294,7 @@ map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-
 const terrainControl = new TerrainToggleControl();
 map.addControl(terrainControl, "top-right");
 map.addControl(new maplibregl.FullscreenControl(), "top-right");
+map.addControl(new PrintControl(), "top-right");
 map.addControl(new BasemapControl(), "bottom-left");
 
 // Résolue une seule fois, quand le style de la carte est chargé :
