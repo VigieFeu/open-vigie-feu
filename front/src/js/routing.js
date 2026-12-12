@@ -18,6 +18,7 @@ const startLabel = document.getElementById("routing-start");
 const endLabel = document.getElementById("routing-end");
 const status = document.getElementById("routing-status");
 const resetButton = document.getElementById("routing-reset");
+const swapButton = document.getElementById("routing-swap");
 const mapContainer = map.getContainer();
 
 // Couleurs reprises des variables CSS, pour rester cohérent avec la légende du panneau
@@ -52,6 +53,7 @@ document.addEventListener("tool-toggle", (event) => {
 });
 
 resetButton.addEventListener("click", reset);
+swapButton.addEventListener("click", swap);
 
 // ---------- Clics sur la carte ----------
 map.on("click", (event) => {
@@ -67,6 +69,7 @@ map.on("click", (event) => {
     end = createPoint(event.lngLat, COLORS.end);
     endLabel.textContent = formatLngLat(event.lngLat);
     mapContainer.classList.remove("is-picking");
+    swapButton.hidden = false;
     computeRoute();
   } else {
     // Un itinéraire est déjà affiché : un nouveau clic recommence avec un nouveau départ
@@ -193,6 +196,22 @@ function fitToRoute(coordinates) {
   });
 }
 
+// ---------- Inversion du départ et de l'arrivée ----------
+// Les marqueurs gardent leur couleur : seules leurs positions sont échangées.
+function swap() {
+  const startLngLat = start.lngLat;
+  start.lngLat = end.lngLat;
+  end.lngLat = startLngLat;
+  start.marker.setLngLat(start.lngLat);
+  end.marker.setLngLat(end.lngLat);
+
+  const startText = startLabel.textContent;
+  startLabel.textContent = endLabel.textContent;
+  endLabel.textContent = startText;
+
+  computeRoute();
+}
+
 // ---------- Réinitialisation ----------
 function clear() {
   if (controller) controller.abort();
@@ -208,6 +227,7 @@ function reset() {
   endLabel.textContent = "—";
   setStatus("");
   resetButton.hidden = true;
+  swapButton.hidden = true;
   mapContainer.classList.add("is-picking");
 }
 
