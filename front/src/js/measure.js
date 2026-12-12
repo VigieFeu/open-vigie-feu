@@ -20,6 +20,7 @@ const areaValue = document.getElementById("measure-area");
 const perimeterValue = document.getElementById("measure-perimeter");
 const finishButton = document.getElementById("measure-finish");
 const resetButton = document.getElementById("measure-reset");
+const copyButtons = panel.querySelectorAll("[data-copy]");
 const mapContainer = map.getContainer();
 
 const COLOR = getComputedStyle(document.documentElement).getPropertyValue("--color-measure").trim();
@@ -56,6 +57,22 @@ finishButton.addEventListener("click", finish);
 resetButton.addEventListener("click", () => {
   clear();
   startDrawing();
+});
+
+// Copie de la valeur affichée à côté du bouton
+panel.addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-copy]");
+  if (!button) return;
+
+  const text = document.getElementById(button.dataset.copy).textContent;
+  await navigator.clipboard.writeText(text);
+
+  button.textContent = "Copié";
+  button.classList.add("is-done");
+  setTimeout(() => {
+    button.textContent = "Copier";
+    button.classList.remove("is-done");
+  }, 1500);
 });
 
 function minPoints() {
@@ -140,6 +157,11 @@ function update(cursor) {
     areaValue.textContent = shape.length >= 3 ? formatArea(area) : "—";
     perimeterValue.textContent = shape.length >= 2 ? formatLength(perimeter(shape)) : "—";
     summary = shape.length >= 3 ? formatArea(area) : "";
+  }
+
+  // Boutons « Copier » : masqués tant qu'il n'y a pas de valeur
+  for (const button of copyButtons) {
+    button.hidden = document.getElementById(button.dataset.copy).textContent === "—";
   }
 
   finishButton.hidden = !(drawing && points.length >= minPoints());
