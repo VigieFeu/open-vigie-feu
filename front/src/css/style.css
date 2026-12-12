@@ -329,6 +329,18 @@ a {
   color: #ffffff;
 }
 
+/* Bouton « Recentrer » (icône maison) */
+.recenter-button svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: auto;
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
 /* Sélecteur de fond de carte : vignettes d'aperçu (Plan / Photo) */
 .basemap-switcher {
   display: flex;
