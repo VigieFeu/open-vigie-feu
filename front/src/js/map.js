@@ -120,6 +120,7 @@ const map = new maplibregl.Map({
   minZoom: 5,
   maxZoom: 19,
   maxPitch: 70, // la vue d'ouverture est inclinée à 67,5°
+  hash: true,   // la vue courante est écrite dans l'adresse (…#zoom/lat/lng/orientation/inclinaison)
 });
 map.setStyle(STYLE_URL, { transformStyle });
 
@@ -177,6 +178,41 @@ class TerrainToggleControl {
     this.button.setAttribute("aria-pressed", String(this.enabled));
     this.button.setAttribute("aria-label", label);
     this.button.title = label;
+  }
+}
+
+// ---------- Bouton « Partager cette vue » : copie l'adresse de la page ----------
+class ShareControl {
+  onAdd() {
+    this.container = document.createElement("div");
+    this.container.className = "maplibregl-ctrl maplibregl-ctrl-group share-control";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "share-button";
+    button.title = "Partager cette vue";
+    button.setAttribute("aria-label", button.title);
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+
+    // Message affiché à côté du bouton après la copie
+    const feedback = document.createElement("span");
+    feedback.className = "share-feedback";
+    feedback.setAttribute("role", "status");
+    feedback.hidden = true;
+
+    button.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(location.href);
+      feedback.textContent = "Lien copié";
+      feedback.hidden = false;
+      setTimeout(() => (feedback.hidden = true), 2000);
+    });
+
+    this.container.append(button, feedback);
+    return this.container;
+  }
+
+  onRemove() {
+    this.container.remove();
   }
 }
 
@@ -258,6 +294,7 @@ map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-
 const terrainControl = new TerrainToggleControl();
 map.addControl(terrainControl, "top-right");
 map.addControl(new maplibregl.FullscreenControl(), "top-right");
+map.addControl(new ShareControl(), "top-right");
 map.addControl(new BasemapControl(), "bottom-left");
 
 // Résolue une seule fois, quand le style de la carte est chargé :

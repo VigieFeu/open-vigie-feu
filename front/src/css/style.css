@@ -329,6 +329,38 @@ a {
   color: #ffffff;
 }
 
+/* Bouton « Partager cette vue » et son message « Lien copié » */
+.share-control {
+  position: relative;
+}
+
+.share-button svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: auto;
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 2;
+}
+
+.share-feedback {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  background: var(--color-header-bg);
+  color: #ffffff;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.share-feedback[hidden] {
+  display: none;
+}
+
 /* Sélecteur de fond de carte : vignettes d'aperçu (Plan / Photo) */
 .basemap-switcher {
   display: flex;
