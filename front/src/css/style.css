@@ -329,6 +329,16 @@ a {
   color: #ffffff;
 }
 
+/* Coordonnées du point survolé et zoom (bas de la carte) */
+.cursor-info {
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Sélecteur de fond de carte : vignettes d'aperçu (Plan / Photo) */
 .basemap-switcher {
   display: flex;
