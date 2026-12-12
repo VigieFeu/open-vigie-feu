@@ -41,3 +41,12 @@ buttons.forEach((button) => {
     setActive(button, active);
   });
 });
+
+// La touche Échap ferme les outils ouverts (sauf si un outil l'a déjà utilisée,
+// par exemple le géocodeur pour fermer sa liste de résultats)
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || event.defaultPrevented) return;
+  buttons.forEach((button) => {
+    if (button.getAttribute("aria-pressed") === "true") setActive(button, false);
+  });
+});
