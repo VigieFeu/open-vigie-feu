@@ -70,6 +70,7 @@ input.addEventListener("keydown", (event) => {
       if (results.length) select(activeIndex >= 0 ? activeIndex : 0);
       break;
     case "Escape":
+      if (!list.hidden) event.preventDefault(); // la touche sert à fermer la liste, pas l'outil
       closeList();
       break;
   }
@@ -254,7 +255,10 @@ function hideFakeError() {
 
 errorClose.addEventListener("click", hideFakeError);
 errorModal.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") hideFakeError();
+  if (event.key === "Escape") {
+    event.preventDefault(); // la touche sert à fermer la modale, pas l'outil
+    hideFakeError();
+  }
   // Le focus reste dans la modale tant qu'elle est ouverte
   if (event.key === "Tab") {
     event.preventDefault();
