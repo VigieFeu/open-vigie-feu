@@ -180,6 +180,32 @@ class TerrainToggleControl {
   }
 }
 
+// ---------- Bouton « Recentrer » : retour à la vue d'ouverture ----------
+class RecenterControl {
+  onAdd(map) {
+    this.container = document.createElement("div");
+    this.container.className = "maplibregl-ctrl maplibregl-ctrl-group";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "recenter-button";
+    button.title = "Revenir à la vue d'ouverture";
+    button.setAttribute("aria-label", button.title);
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg>';
+    button.addEventListener("click", () => {
+      if (!terrainControl.enabled) terrainControl.enableTerrain();
+      map.flyTo({ ...INITIAL_VIEW, zoom: initialZoom(), duration: 1000 });
+    });
+
+    this.container.append(button);
+    return this.container;
+  }
+
+  onRemove() {
+    this.container.remove();
+  }
+}
+
 // ---------- Choix du fond de carte : plan OSM ou photo aérienne ----------
 // Vignettes capturées depuis la carte elle-même (côte des Calanques)
 const BASEMAPS = [
@@ -257,6 +283,7 @@ class BasemapControl {
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
 const terrainControl = new TerrainToggleControl();
 map.addControl(terrainControl, "top-right");
+map.addControl(new RecenterControl(), "top-right");
 map.addControl(new maplibregl.FullscreenControl(), "top-right");
 map.addControl(new BasemapControl(), "bottom-left");
 
