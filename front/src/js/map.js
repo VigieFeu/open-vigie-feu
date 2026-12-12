@@ -201,6 +201,8 @@ function setBasemap(basemap) {
   }
 }
 
+const BASEMAP_STORAGE_KEY = "openvigiefeu-basemap";
+
 class BasemapControl {
   onAdd(map) {
     this.map = map;
@@ -244,6 +246,13 @@ class BasemapControl {
     this.current = id;
     setBasemap(id);
     this.update();
+
+    // On mémorise le choix pour la prochaine visite
+    try {
+      localStorage.setItem(BASEMAP_STORAGE_KEY, id);
+    } catch {
+      // stockage indisponible : le choix ne sera pas conservé
+    }
   }
 
   update() {
@@ -258,7 +267,8 @@ map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-
 const terrainControl = new TerrainToggleControl();
 map.addControl(terrainControl, "top-right");
 map.addControl(new maplibregl.FullscreenControl(), "top-right");
-map.addControl(new BasemapControl(), "bottom-left");
+const basemapControl = new BasemapControl();
+map.addControl(basemapControl, "bottom-left");
 
 // Résolue une seule fois, quand le style de la carte est chargé :
 // à attendre avant d'ajouter des sources ou des couches.
@@ -266,5 +276,12 @@ export const mapReady = new Promise((resolve) => map.once("load", resolve));
 
 // La carte s'ouvre directement en 3D
 mapReady.then(() => terrainControl.enableTerrain());
+
+// Fond de carte choisi lors de la visite précédente (Plan par défaut)
+try {
+  if (localStorage.getItem(BASEMAP_STORAGE_KEY) === "photo") basemapControl.select("photo");
+} catch {
+  // stockage indisponible : on garde le fond Plan
+}
 
 export default map;
