@@ -48,8 +48,14 @@ input.addEventListener("input", () => {
 
   if (query.length < MIN_CHARS) {
     if (controller) controller.abort();
-    setStatus("");
     closeList();
+
+    // Champ vide : aucun message. Sinon, on indique combien de caractères saisir.
+    if (query.length === 0) {
+      setStatus("");
+    } else {
+      setStatus(`Saisissez au moins ${MIN_CHARS} caractères`);
+    }
     return;
   }
   debounceTimer = setTimeout(() => search(query), DEBOUNCE_MS);
