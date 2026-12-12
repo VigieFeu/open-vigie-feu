@@ -255,6 +255,7 @@ class BasemapControl {
 
 // Contrôles
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+map.addControl(new maplibregl.GeolocateControl(), "top-right"); // bouton « Ma position »
 const terrainControl = new TerrainToggleControl();
 map.addControl(terrainControl, "top-right");
 map.addControl(new maplibregl.FullscreenControl(), "top-right");
