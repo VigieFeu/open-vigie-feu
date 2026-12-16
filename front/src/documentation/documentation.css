@@ -359,6 +359,12 @@ body.doc-page {
   width: 180px;
   height: 180px;
 }
+.doc-back-to-top {
+   text-align
+   font-size
+   color
+   :hover
+}
 
 .doc-zones ul {
   margin: 0;
