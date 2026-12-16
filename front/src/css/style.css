@@ -1213,13 +1213,13 @@ a {
   vertical-align: 0.05em;
 }
 
-.footer-publisher a {
+.footer-publisher a, .footer-license a {
   color: var(--color-text);
   font-weight: 600;
   text-decoration: none;
 }
 
-.footer-publisher a:hover {
+.footer-publisher a:hover, .footer-license a:hover {
   color: var(--color-accent-dark);
   text-decoration: underline;
 }
