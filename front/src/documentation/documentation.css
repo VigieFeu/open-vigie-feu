@@ -363,3 +363,15 @@ body.doc-page {
 .doc-zones ul {
   margin: 0;
 }
+
+/* Retour en haut*/
+
+.doc-back-to-top {
+   text-align:right;
+   color:"grey";
+   font-size:11px;
+}
+
+.doc-back-to-top:hover {
+   color:"orange";
+}
