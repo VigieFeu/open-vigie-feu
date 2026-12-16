@@ -363,3 +363,12 @@ body.doc-page {
 .doc-zones ul {
   margin: 0;
 }
+
+.doc-back-to-top {
+   text-align: center;
+   font-size: 40px;
+   color: var(--color-text-muted);
+}
+.doc-back-to-top:hover {
+   color:var(--color-accent-dark);
+}
