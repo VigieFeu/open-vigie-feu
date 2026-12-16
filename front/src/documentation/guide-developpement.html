@@ -74,7 +74,7 @@
       </nav>
 
       <article class="doc-article">
-
+        <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         <section id="installation">
           <h2>1. Installation et lancement</h2>
           <p>
@@ -115,7 +115,7 @@ python3 -m http.server 8000</code></pre>
               le navigateur refuse de charger des modules JavaScript depuis <code>file://</code>.</p>
           </div>
         </section>
-
+        <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         <section id="organisation">
           <h2>2. Organisation du code</h2>
           <pre><code>front/
@@ -152,7 +152,7 @@ python3 -m http.server 8000</code></pre>
             version figée (<code>6.22.0</code>) ; la v6 n'est distribuée qu'en module ES.
           </p>
         </section>
-
+        <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         <section id="carte">
           <h2>3. La carte (<code>map.js</code>)</h2>
           <p><code>map.js</code> crée la carte MapLibre et l'exporte, avec une promesse <code>mapReady</code> :</p>
@@ -203,7 +203,7 @@ map.addSource(...);      // on peut ajouter sources et couches</code></pre>
             </tbody>
           </table>
         </section>
-
+        <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         <section id="outils">
           <h2>4. Le menu d'outils (<code>tools.js</code>)</h2>
           <p>Chaque bouton de la barre d'outils porte des attributs qui décrivent l'outil :</p>
@@ -231,7 +231,7 @@ map.addSource(...);      // on peut ajouter sources et couches</code></pre>
             <code>active: false</code> avant que le suivant ne démarre.
           </p>
         </section>
-
+        <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         <section id="ajouter-outil">
           <h2>5. Ajouter un outil</h2>
 
@@ -308,7 +308,7 @@ function clear() {
               <code>getComputedStyle(document.documentElement).getPropertyValue("--color-…")</code>.</li>
           </ul>
         </section>
-
+        <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         <section id="modules-communs">
           <h2>6. Modules communs</h2>
           <p>Coordonnées toujours au format <code>[lng, lat]</code> en degrés (comme GeoJSON) ; distances en mètres.</p>
@@ -362,7 +362,7 @@ function clear() {
               Refaites ces comparaisons si vous modifiez ce module.</p>
           </div>
         </section>
-
+        <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         <section id="styles">
           <h2>7. Styles</h2>
           <p>
@@ -388,7 +388,7 @@ function clear() {
             Tout doit tenir à cette largeur sans défilement horizontal.
           </p>
         </section>
-
+        <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         <section id="services">
           <h2>8. Services externes</h2>
           <p>Le site appelle ces services directement depuis le navigateur :</p>
@@ -424,7 +424,7 @@ docker run -t -p 5000:5000 -v "$PWD:/data" ghcr.io/project-osrm/osrm-backend \
             navigateur (CORS) et publier ses données sous licence ouverte. Pensez à afficher sa mention
             d'attribution (propriété <code>attribution</code> de la source MapLibre).</p>
         </section>
-
+        <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         <section id="verifier">
           <h2>9. Vérifier son travail</h2>
           <p>Le projet n'a pas encore de tests automatisés. Avant de proposer une modification :</p>
@@ -437,7 +437,7 @@ docker run -t -p 5000:5000 -v "$PWD:/data" ghcr.io/project-osrm/osrm-backend \
             <li>vérifiez que les éléments interactifs sont utilisables au clavier.</li>
           </ul>
         </section>
-
+        <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         <section id="deploiement">
           <h2>10. Déploiement</h2>
           <p>
@@ -452,7 +452,7 @@ docker run -t -p 5000:5000 -v "$PWD:/data" ghcr.io/project-osrm/osrm-backend \
           </ul>
           <p>Adaptez les labels Traefik de <code>docker-compose.yml</code> pour un autre domaine ou une autre configuration.</p>
         </section>
-
+        <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         <section id="contribuer">
           <h2>11. Contribuer</h2>
           <p>
