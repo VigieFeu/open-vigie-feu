@@ -1223,3 +1223,14 @@ a {
   color: var(--color-accent-dark);
   text-decoration: underline;
 }
+
+.footer-license a {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-license a:hover {
+  color: var(--color-accent-dark);
+  text-decoration: underline;
+}
