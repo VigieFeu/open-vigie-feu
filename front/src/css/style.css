@@ -1217,9 +1217,16 @@ a {
   color: var(--color-text);
   font-weight: 600;
   text-decoration: none;
+  font-weight: bold;
 }
 
 .footer-publisher a:hover {
   color: var(--color-accent-dark);
   text-decoration: underline;
+}
+
+.site-footer a {
+   font-weight: 600;
+   color: blue;
+   font-weight: bold;
 }
