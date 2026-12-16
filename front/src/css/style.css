@@ -1213,7 +1213,7 @@ a {
   vertical-align: 0.05em;
 }
 
-.footer-publisher a {
+.footer-publisher a, .footer-license a {
   color: var(--color-text);
   font-weight: 600;
   text-decoration: none;
