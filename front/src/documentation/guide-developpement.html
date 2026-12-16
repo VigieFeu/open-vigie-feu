@@ -114,6 +114,7 @@ python3 -m http.server 8000</code></pre>
             <p>Ouvrir <code>index.html</code> directement (adresse en <code>file://</code>) ne fonctionne pas :
               le navigateur refuse de charger des modules JavaScript depuis <code>file://</code>.</p>
           </div>
+          <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         </section>
 
         <section id="organisation">
@@ -151,6 +152,7 @@ python3 -m http.server 8000</code></pre>
             il s'exécute une fois la page analysée. MapLibre GL JS est importé depuis unpkg, avec une
             version figée (<code>6.22.0</code>) ; la v6 n'est distribuée qu'en module ES.
           </p>
+          <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         </section>
 
         <section id="carte">
@@ -202,6 +204,7 @@ map.addSource(...);      // on peut ajouter sources et couches</code></pre>
               <tr><td><code>BasemapControl</code></td><td>Sélecteur Plan / Photo, avec les vignettes de <code>img/</code></td></tr>
             </tbody>
           </table>
+          <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         </section>
 
         <section id="outils">
@@ -230,6 +233,7 @@ map.addSource(...);      // on peut ajouter sources et couches</code></pre>
             les autres, puis active le nouveau : chaque module reçoit donc un <code>tool-toggle</code> avec
             <code>active: false</code> avant que le suivant ne démarre.
           </p>
+          <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         </section>
 
         <section id="ajouter-outil">
@@ -307,6 +311,7 @@ function clear() {
             <li><strong>Couleurs</strong> : déclarez la couleur de l'outil dans les variables CSS et lisez-la avec
               <code>getComputedStyle(document.documentElement).getPropertyValue("--color-…")</code>.</li>
           </ul>
+          <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         </section>
 
         <section id="modules-communs">
@@ -361,6 +366,7 @@ function clear() {
               les projections ont été comparées à <code>pyproj</code> (écart inférieur au centimètre).
               Refaites ces comparaisons si vous modifiez ce module.</p>
           </div>
+          <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         </section>
 
         <section id="styles">
@@ -387,6 +393,7 @@ function clear() {
             1024 px (balise <code>viewport</code> et <code>min-width</code> sur <code>body</code>).
             Tout doit tenir à cette largeur sans défilement horizontal.
           </p>
+          <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         </section>
 
         <section id="services">
@@ -423,6 +430,7 @@ docker run -t -p 5000:5000 -v "$PWD:/data" ghcr.io/project-osrm/osrm-backend \
           <p>Un nouveau service doit, de préférence, être gratuit et sans clé, autoriser les appels depuis le
             navigateur (CORS) et publier ses données sous licence ouverte. Pensez à afficher sa mention
             d'attribution (propriété <code>attribution</code> de la source MapLibre).</p>
+          <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         </section>
 
         <section id="verifier">
@@ -436,6 +444,7 @@ docker run -t -p 5000:5000 -v "$PWD:/data" ghcr.io/project-osrm/osrm-backend \
               et rien ne doit rester affiché à tort ;</li>
             <li>vérifiez que les éléments interactifs sont utilisables au clavier.</li>
           </ul>
+          <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         </section>
 
         <section id="deploiement">
@@ -451,6 +460,7 @@ docker run -t -p 5000:5000 -v "$PWD:/data" ghcr.io/project-osrm/osrm-backend \
             <li>HTTPS sur le point d'entrée <code>websecure</code>, avec un certificat Let's Encrypt (<code>certresolver=letsencrypt</code>).</li>
           </ul>
           <p>Adaptez les labels Traefik de <code>docker-compose.yml</code> pour un autre domaine ou une autre configuration.</p>
+          <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         </section>
 
         <section id="contribuer">
@@ -463,6 +473,7 @@ docker run -t -p 5000:5000 -v "$PWD:/data" ghcr.io/project-osrm/osrm-backend \
             en français, noms de code en anglais, pas de nouvelle dépendance sans discussion.
           </p>
           <p>OpenVigieFeu est distribué sous licence GNU GPL v3 ; les contributions sont publiées sous cette même licence.</p>
+          <p class="doc-back-to-top"><a href="#">↑ Retour en haut</a></p>
         </section>
 
       </article>
