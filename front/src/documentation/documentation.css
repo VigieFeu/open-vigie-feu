@@ -363,3 +363,17 @@ body.doc-page {
 .doc-zones ul {
   margin: 0;
 }
+
+.doc-back-to-top {
+   font-size: 0.875rem;
+   text-align: right;
+   color: var(--color-text-muted);
+}
+
+.doc-back-to-top a:hover {
+  color: var(--color-accent-dark);
+}
+
+html {
+  scroll-behavior: smooth;
+}
